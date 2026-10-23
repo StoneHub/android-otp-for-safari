@@ -74,7 +74,9 @@ The listener now reconciles on visibility, focus, and back/forward-cache restora
 
 Synthetic content-script tests cover initial suppression, ordinary changes, a short-gap wake before a mutation callback, duplicate suppression, a long-gap wake without replay followed by a fresh message, pause/resume with deferred mutations, cached-page restoration, heartbeat reporting, and root observation. The focused Python/browser/native policy checks also passed. These use fictional text and a fake extension transport; no model or clipboard call occurs in these content tests.
 
-Source is ready for a serialized development build/install. Installed-version, real-page recovery, natural-message success and actual sleep/idle behavior are **not yet established** by this checkpoint. The popup distinguishes recent listener activity from a missing check-in; recent metadata alone does not prove delivery or an active phone connection.
+The signed Debug preview 0.0.6 (build 6) was built from source revision `d31f30d`, resolved from the matching build settings, and installed over the existing development preview. All 21 bundle files matched, strict signature verification passed, and the launched executable path was verified inside the installed app. The setup app launched only for this check was then closed, and disposable build output was removed. The signed-in Messages tab still needs a reload to use the updated content script.
+
+Real-page recovery, natural-message success and actual sleep/idle behavior are **not yet established**. The popup distinguishes recent listener activity from a missing check-in; recent metadata alone does not prove delivery or an active phone connection.
 
 Test when you sit down: check preview version and listener timestamp; let Messages sit in the background, then visit it and confirm check-ins resume. After a long suspension, an already visible old preview must not overwrite the clipboard. The next naturally arriving eligible message still needs a private match and `google-messages` receipt. Record counters/result metadata only in [issue #1](https://github.com/StoneHub/android-otp-for-safari/issues/1).
 
