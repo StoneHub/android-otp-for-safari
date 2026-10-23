@@ -1,0 +1,538 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0015E924D6CBC25F5A1BFC9A /* popup.css in Resources */ = {isa = PBXBuildFile; fileRef = AAC41BD659FF54606854D0D4 /* popup.css */; };
+		31322BD837BAD4B14476D22B /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7CA16371676791BE9CFBCF5 /* SafariWebExtensionHandler.swift */; };
+		37879CE0DD38497AFE94A386 /* Main.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0CEE757F4403FA47F057DB9 /* Main.swift */; };
+		5348842F3507B5FCA0089733 /* content.js in Resources */ = {isa = PBXBuildFile; fileRef = 23DFDAF7722EAAF4347AAA49 /* content.js */; };
+		6C660DCA25EF04804E4BA94C /* CopyNotifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18E81FE35F7897E6DB86FE17 /* CopyNotifications.swift */; };
+		727E8239E5C8AC9607EDF017 /* SafariOTPExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 311F54692D107FD5414460D1 /* SafariOTPExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		73C69297B758226AF59A5BED /* CopyNotifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18E81FE35F7897E6DB86FE17 /* CopyNotifications.swift */; };
+		859872EA5192973541F9C337 /* ClipboardGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0BC44CE4BF91D39548D1131 /* ClipboardGate.swift */; };
+		90BADBBBAE418C1787535D93 /* popup.js in Resources */ = {isa = PBXBuildFile; fileRef = 782CE0548A1B696E0967757B /* popup.js */; };
+		9D40FB7B9A9AD8AAFE4305A3 /* background.js in Resources */ = {isa = PBXBuildFile; fileRef = E6AAA83230C1AE779EF92706 /* background.js */; };
+		B65F85767A9A617C777C07E4 /* OTPExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7E3E35B8CB8BC4FBDFF47C0 /* OTPExtractor.swift */; };
+		DACF5AC31DCDA67E683A8A0F /* popup.html in Resources */ = {isa = PBXBuildFile; fileRef = 942D27D0A4B5F522846127CA /* popup.html */; };
+		F6167440BAFCC3B48C42C4B4 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 4E7FA6DE2698C1C9A49442A6 /* manifest.json */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		ECBA2025874121845E2E2DC8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4C995058A1EDDCA78658C37D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AF89894B4FF2F9848977428A;
+			remoteInfo = SafariOTPExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		0910B7E3B7B77C98746C6FDB /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				727E8239E5C8AC9607EDF017 /* SafariOTPExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0C014D981740144B52360E8A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		18E81FE35F7897E6DB86FE17 /* CopyNotifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CopyNotifications.swift; sourceTree = "<group>"; };
+		23DFDAF7722EAAF4347AAA49 /* content.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = content.js; sourceTree = "<group>"; };
+		311F54692D107FD5414460D1 /* SafariOTPExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SafariOTPExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		4E7FA6DE2698C1C9A49442A6 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = manifest.json; sourceTree = "<group>"; };
+		68DC1671A445153AD0372FBB /* Android OTP for Safari.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Android OTP for Safari.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		690B4E3463EC25412E344928 /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
+		782CE0548A1B696E0967757B /* popup.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = popup.js; sourceTree = "<group>"; };
+		85577DC0232976C11B27A19F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		942D27D0A4B5F522846127CA /* popup.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = popup.html; sourceTree = "<group>"; };
+		AAC41BD659FF54606854D0D4 /* popup.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = popup.css; sourceTree = "<group>"; };
+		B0BC44CE4BF91D39548D1131 /* ClipboardGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardGate.swift; sourceTree = "<group>"; };
+		D0CEE757F4403FA47F057DB9 /* Main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Main.swift; sourceTree = "<group>"; };
+		D7CA16371676791BE9CFBCF5 /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
+		D7E3E35B8CB8BC4FBDFF47C0 /* OTPExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OTPExtractor.swift; sourceTree = "<group>"; };
+		DD8594E023EC88CF1B95B9B0 /* Extension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Extension.entitlements; sourceTree = "<group>"; };
+		E6AAA83230C1AE779EF92706 /* background.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = background.js; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		002BDEA7E856830CE50F2F5C /* App */ = {
+			isa = PBXGroup;
+			children = (
+				690B4E3463EC25412E344928 /* App.entitlements */,
+				85577DC0232976C11B27A19F /* Info.plist */,
+				D0CEE757F4403FA47F057DB9 /* Main.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		3EB5EE14483FC017671A2F29 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				E6AAA83230C1AE779EF92706 /* background.js */,
+				23DFDAF7722EAAF4347AAA49 /* content.js */,
+				4E7FA6DE2698C1C9A49442A6 /* manifest.json */,
+				AAC41BD659FF54606854D0D4 /* popup.css */,
+				942D27D0A4B5F522846127CA /* popup.html */,
+				782CE0548A1B696E0967757B /* popup.js */,
+			);
+			name = Resources;
+			path = Extension/Resources;
+			sourceTree = "<group>";
+		};
+		5525451047C65ABBB1CC1DC8 = {
+			isa = PBXGroup;
+			children = (
+				002BDEA7E856830CE50F2F5C /* App */,
+				F5ED860E746B1217FDFF9857 /* Extension */,
+				3EB5EE14483FC017671A2F29 /* Resources */,
+				9C3CAB18201E8291DD7BAC43 /* Shared */,
+				8F2021FA1995A83C4BCBEFEF /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		8F2021FA1995A83C4BCBEFEF /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				68DC1671A445153AD0372FBB /* Android OTP for Safari.app */,
+				311F54692D107FD5414460D1 /* SafariOTPExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		9C3CAB18201E8291DD7BAC43 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				18E81FE35F7897E6DB86FE17 /* CopyNotifications.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		F5ED860E746B1217FDFF9857 /* Extension */ = {
+			isa = PBXGroup;
+			children = (
+				B0BC44CE4BF91D39548D1131 /* ClipboardGate.swift */,
+				DD8594E023EC88CF1B95B9B0 /* Extension.entitlements */,
+				0C014D981740144B52360E8A /* Info.plist */,
+				D7E3E35B8CB8BC4FBDFF47C0 /* OTPExtractor.swift */,
+				D7CA16371676791BE9CFBCF5 /* SafariWebExtensionHandler.swift */,
+			);
+			path = Extension;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		72FD7F1D3EE91497ECDCB6FC /* SafariOTPPrototype */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C8BFA95E531CE34B6255F3CE /* Build configuration list for PBXNativeTarget "SafariOTPPrototype" */;
+			buildPhases = (
+				FB19487250D350F4FCF10602 /* Sources */,
+				0910B7E3B7B77C98746C6FDB /* Embed Foundation Extensions */,
+				6AB2440EF7D9B52A08BD4732 /* Package app icon */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9973E2DEC9F2ED4237BFFCCD /* PBXTargetDependency */,
+			);
+			name = SafariOTPPrototype;
+			packageProductDependencies = (
+			);
+			productName = SafariOTPPrototype;
+			productReference = 68DC1671A445153AD0372FBB /* Android OTP for Safari.app */;
+			productType = "com.apple.product-type.application";
+		};
+		AF89894B4FF2F9848977428A /* SafariOTPExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F8D83A04068B028B769CCA54 /* Build configuration list for PBXNativeTarget "SafariOTPExtension" */;
+			buildPhases = (
+				2A5EE476BCC7BF3200C28A7F /* Sources */,
+				D773AECC2200248DCD060F1C /* Resources */,
+				8A50419453851986901661EB /* Configure development fixture */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SafariOTPExtension;
+			packageProductDependencies = (
+			);
+			productName = SafariOTPExtension;
+			productReference = 311F54692D107FD5414460D1 /* SafariOTPExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4C995058A1EDDCA78658C37D /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					72FD7F1D3EE91497ECDCB6FC = {
+						ProvisioningStyle = Automatic;
+					};
+					AF89894B4FF2F9848977428A = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 7F870B4D6C27162E543D3DEE /* Build configuration list for PBXProject "SafariOTPPrototype" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 5525451047C65ABBB1CC1DC8;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 8F2021FA1995A83C4BCBEFEF /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				72FD7F1D3EE91497ECDCB6FC /* SafariOTPPrototype */,
+				AF89894B4FF2F9848977428A /* SafariOTPExtension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D773AECC2200248DCD060F1C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9D40FB7B9A9AD8AAFE4305A3 /* background.js in Resources */,
+				5348842F3507B5FCA0089733 /* content.js in Resources */,
+				F6167440BAFCC3B48C42C4B4 /* manifest.json in Resources */,
+				0015E924D6CBC25F5A1BFC9A /* popup.css in Resources */,
+				DACF5AC31DCDA67E683A8A0F /* popup.html in Resources */,
+				90BADBBBAE418C1787535D93 /* popup.js in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		6AB2440EF7D9B52A08BD4732 /* Package app icon */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Package app icon";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "/bin/sh \"$SRCROOT/scripts/build-icon.sh\"";
+		};
+		8A50419453851986901661EB /* Configure development fixture */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/scripts/configure-extension.sh",
+				"$(SRCROOT)/Extension/DebugResources/fixture.html",
+				"$(SRCROOT)/Extension/DebugResources/fixture.js",
+			);
+			name = "Configure development fixture";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/build-config.js",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "/bin/sh \"$SRCROOT/scripts/configure-extension.sh\"";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2A5EE476BCC7BF3200C28A7F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				859872EA5192973541F9C337 /* ClipboardGate.swift in Sources */,
+				73C69297B758226AF59A5BED /* CopyNotifications.swift in Sources */,
+				B65F85767A9A617C777C07E4 /* OTPExtractor.swift in Sources */,
+				31322BD837BAD4B14476D22B /* SafariWebExtensionHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FB19487250D350F4FCF10602 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6C660DCA25EF04804E4BA94C /* CopyNotifications.swift in Sources */,
+				37879CE0DD38497AFE94A386 /* Main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		9973E2DEC9F2ED4237BFFCCD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AF89894B4FF2F9848977428A /* SafariOTPExtension */;
+			targetProxy = ECBA2025874121845E2E2DC8 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		00D829F5B6D91BEDBE21A3DD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		1D766C6F4F4A28AB98BD27EF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.monroe.SafariOTPPrototype;
+				PRODUCT_NAME = "Android OTP for Safari";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		23C5C40FE4E5E7A37138A9F7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Extension/Extension.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = Extension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.monroe.SafariOTPPrototype.Extension;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		444F0BB26C24275B82CD7464 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.monroe.SafariOTPPrototype;
+				PRODUCT_NAME = "Android OTP for Safari";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		BD755B69ECBB4B74009DE924 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Extension/Extension.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = Extension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.monroe.SafariOTPPrototype.Extension;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		D80C9BD15E70B29B24A2F3E0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7F870B4D6C27162E543D3DEE /* Build configuration list for PBXProject "SafariOTPPrototype" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00D829F5B6D91BEDBE21A3DD /* Debug */,
+				D80C9BD15E70B29B24A2F3E0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C8BFA95E531CE34B6255F3CE /* Build configuration list for PBXNativeTarget "SafariOTPPrototype" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				444F0BB26C24275B82CD7464 /* Debug */,
+				1D766C6F4F4A28AB98BD27EF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F8D83A04068B028B769CCA54 /* Build configuration list for PBXNativeTarget "SafariOTPExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				23C5C40FE4E5E7A37138A9F7 /* Debug */,
+				BD755B69ECBB4B74009DE924 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 4C995058A1EDDCA78658C37D /* Project object */;
+}

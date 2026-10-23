@@ -1,0 +1,10 @@
+.build/
+*.xcuserstate
+xcuserdata/
+evidence/
+Signing.local.xcconfig
+.DS_Store
+.build.log
+.scratch/
+artifacts/
+__pycache__/

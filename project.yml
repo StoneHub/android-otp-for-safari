@@ -1,0 +1,77 @@
+name: SafariOTPPrototype
+options:
+  deploymentTarget:
+    macOS: "26.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Automatic
+    CODE_SIGN_IDENTITY: Apple Development
+    ENABLE_HARDENED_RUNTIME: YES
+    GENERATE_INFOPLIST_FILE: NO
+targets:
+  SafariOTPPrototype:
+    type: application
+    platform: macOS
+    productName: Android OTP for Safari
+    sources: [App, Shared]
+    postBuildScripts:
+      - name: Package app icon
+        script: /bin/sh "$SRCROOT/scripts/build-icon.sh"
+        basedOnDependencyAnalysis: false
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Android OTP for Safari
+        CFBundleShortVersionString: "0.0.5"
+        CFBundleVersion: "5"
+        CFBundleIconFile: AppIcon
+        NSPrincipalClass: NSApplication
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.monroe.SafariOTPPrototype
+        PRODUCT_NAME: Android OTP for Safari
+        CODE_SIGN_ENTITLEMENTS: App/App.entitlements
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+    dependencies:
+      - target: SafariOTPExtension
+        embed: true
+    scheme:
+      build:
+        targets:
+          SafariOTPPrototype: all
+  SafariOTPExtension:
+    type: app-extension
+    platform: macOS
+    productName: SafariOTPExtension
+    sources:
+      - path: Shared
+      - path: Extension
+        excludes: [Resources, DebugResources]
+      - path: Extension/Resources
+        buildPhase: resources
+    postBuildScripts:
+      - name: Configure development fixture
+        script: /bin/sh "$SRCROOT/scripts/configure-extension.sh"
+        inputFiles:
+          - $(SRCROOT)/scripts/configure-extension.sh
+          - $(SRCROOT)/Extension/DebugResources/fixture.html
+          - $(SRCROOT)/Extension/DebugResources/fixture.js
+        outputFiles:
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/build-config.js
+        basedOnDependencyAnalysis: false
+    info:
+      path: Extension/Info.plist
+      properties:
+        CFBundleDisplayName: Android OTP for Safari
+        CFBundleShortVersionString: "0.0.5"
+        CFBundleVersion: "5"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.Safari.web-extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SafariWebExtensionHandler
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.monroe.SafariOTPPrototype.Extension
+        CODE_SIGN_ENTITLEMENTS: Extension/Extension.entitlements
+        SKIP_INSTALL: YES
+        ENABLE_USER_SCRIPT_SANDBOXING: NO

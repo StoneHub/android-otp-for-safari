@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Android OTP for Safari",
+  "description": "Local prototype: new Google Messages previews → Apple FM → clipboard.",
+  "version": "0.0.5",
+  "permissions": ["nativeMessaging", "storage"],
+  "host_permissions": ["https://messages.google.com/*"],
+  "background": {"scripts": ["build-config.js", "background.js"], "persistent": false},
+  "content_scripts": [{"matches": ["https://messages.google.com/web/*"], "js": ["content.js"], "run_at": "document_idle"}],
+  "action": {"default_title": "Android OTP for Safari", "default_popup": "popup.html"}
+}
