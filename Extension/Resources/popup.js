@@ -34,8 +34,10 @@ async function refresh(action = {action: "status"}) {
       ? "Enabled · no codes shown"
       : "Not enabled. Open the setup app to enable copy notifications.";
     const listener = status.listener;
+    const listenerStale = !listener || !Number.isFinite(Date.parse(listener.updatedAt)) || Date.now() - Date.parse(listener.updatedAt) >= 90000;
     document.querySelector("#listener").textContent = listener
-      ? (listener.state === "armed" ? "Watching previews" : "Preparing listener") + " · last update " + time(listener.updatedAt)
+      ? (listenerStale ? "Listener has not checked in. Visit Messages to resume; Safari may have suspended the page."
+        : listener.state === "armed" ? "Listener recently active" : "Preparing listener") + " · last update " + time(listener.updatedAt)
       : "Open or reload your signed-in conversation list.";
     const receipt = status.lastReceipt;
     const resultText = receipt?.state === "model-error" && receipt.errorCase === "guardrailViolation"

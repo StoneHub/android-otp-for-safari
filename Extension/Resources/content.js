@@ -3,14 +3,22 @@
   const selector = isFixture ? ".text-msg" : ".snippet-text, [data-e2e-conversation-snippet], mws-conversation-list-item .text-content";
   const previous = new WeakMap();
   const seen = new Set();
-  const stats = {state: "baselining", previewElements: 0, changes: 0, candidates: 0, backgroundChanges: 0};
+  const stats = {state: "baselining", previewElements: 0, changes: 0, candidates: 0, backgroundChanges: 0, recoveries: 0, staleRebaselines: 0};
+  const staleGapMS = 90000;
+  let lastScanAt = Date.now();
   let ready = false, timer;
-  let enabled = true;
+  let enabled = false;
   browser.storage.local.get({automaticCopyEnabled: true}).then(settings => {
-    enabled = settings.automaticCopyEnabled;
-  });
+    scan(true);
+    enabled = settings.automaticCopyEnabled !== false;
+  }).catch(() => {});
   browser.storage.onChanged.addListener((changes, area) => {
-    if (area === "local" && changes.automaticCopyEnabled) enabled = changes.automaticCopyEnabled.newValue !== false;
+    if (area === "local" && changes.automaticCopyEnabled) {
+      // Never replay a preview that arrived while paused, even if its mutation
+      // callback was suspended or has not run before the resume notification.
+      scan(true);
+      enabled = changes.automaticCopyEnabled.newValue !== false;
+    }
   });
   function fingerprint(text) {
     let h = 2166136261;
@@ -21,6 +29,12 @@
     if (!isFixture) browser.runtime.sendMessage({action: "listenerStatus", status: {...stats}}).catch(() => {});
   }
   function scan(baseline = false) {
+    const now = Date.now();
+    if (now - lastScanAt >= staleGapMS) {
+      baseline = true;
+      stats.staleRebaselines++;
+    }
+    lastScanAt = now;
     const elements = document.querySelectorAll(selector);
     stats.previewElements = elements.length;
     for (const element of elements) {
@@ -51,7 +65,17 @@
     clearTimeout(timer);
     timer = setTimeout(() => scan(), 180);
   });
-  observer.observe(document.body, {childList: true, characterData: true, subtree: true});
+  observer.observe(document.documentElement, {childList: true, characterData: true, subtree: true});
   setTimeout(() => { scan(true); ready = true; stats.state = "armed"; report(); }, isFixture ? 100 : 3000);
-  document.addEventListener("visibilitychange", report);
+  function recover(baseline = false) {
+    clearTimeout(timer);
+    stats.recoveries++;
+    scan(baseline);
+  }
+  document.addEventListener("visibilitychange", () => recover());
+  window.addEventListener("focus", () => recover());
+  window.addEventListener("pageshow", event => recover(event.persisted === true));
+  // This is reconciliation while Safari schedules this page, not a keepalive:
+  // suspended JavaScript cannot detect or copy a message until Safari resumes it.
+  setInterval(() => scan(), 15000);
 })();

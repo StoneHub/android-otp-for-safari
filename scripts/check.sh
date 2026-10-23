@@ -12,5 +12,6 @@ sh -n scripts/build-icon.sh
 sh -n scripts/check-model.sh
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_*.py'
 node tests/background.cjs
+node tests/content.cjs
 xcrun swiftc -parse-as-library Extension/ClipboardGate.swift tests/ClipboardGateChecks.swift -o "$check_root/clipboard-gate-checks"
 "$check_root/clipboard-gate-checks"

@@ -51,6 +51,10 @@ Copying replaces the current clipboard. Other apps can read the normal system cl
 
 Google Messages DOM changes and Safari suspension can cause missed or mistaken events. Model errors and incorrect classifications remain possible. Read [validation and next steps](docs/validation.md) before relying on it.
 
+Preview 0.0.6 adds scans when the page regains focus/visibility, returns from the back/forward cache, or its scheduled heartbeat runs. It retries listener status every 15 seconds while Safari schedules the page. This does **not** keep a sleeping tab awake. After a gap of 90 seconds or more, current previews are baselined rather than copied because their age is unknown. Pause/resume also baselines current previews. The popup flags missing check-ins so you can visit Messages to resume; real idle/sleep acceptance remains open.
+
+Related on-device tools: [Apple FM Swift](https://github.com/StoneHub/apple-fm-swift), [Apple FM Terminal](https://github.com/StoneHub/apple-fm-terminal), and [Safari Agent](https://github.com/StoneHub/safari-agent). OTP stays independently usable and does not require these clients or MCP.
+
 ## Project notes
 
 - [Privacy details](PRIVACY.md)

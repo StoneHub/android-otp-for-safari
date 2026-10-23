@@ -18,7 +18,7 @@ browser.runtime.onMessage.addListener(async (request, sender) => {
     const status = request.status || {};
     const listener = {state: status.state === "armed" ? "armed" : "baselining",
       updatedAt: new Date().toISOString()};
-    for (const key of ["previewElements", "changes", "candidates", "backgroundChanges"]) {
+    for (const key of ["previewElements", "changes", "candidates", "backgroundChanges", "recoveries", "staleRebaselines"]) {
       listener[key] = Number.isSafeInteger(status[key]) && status[key] >= 0 ? status[key] : 0;
     }
     await browser.storage.local.set({listener});

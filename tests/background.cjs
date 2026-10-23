@@ -51,9 +51,11 @@ function harness(debug = false) {
   assert.equal(h.calls.at(-1).backgroundTab, true);
   assert.ok(!JSON.stringify(h.stored).includes("004218"), "persist only receipt metadata");
   assert.equal((await h.send({...request, text: "x".repeat(4097)}, google)).state, "invalid-request");
-  await h.send({action: "listenerStatus", status: {state: "armed", changes: 2, text: "private", candidates: -1}}, google);
+  await h.send({action: "listenerStatus", status: {state: "armed", changes: 2, text: "private", candidates: -1, recoveries: 3, staleRebaselines: "private"}}, google);
   assert.equal(h.stored.listener.changes, 2);
   assert.equal(h.stored.listener.candidates, 0);
+  assert.equal(h.stored.listener.recoveries, 3);
+  assert.equal(h.stored.listener.staleRebaselines, 0, "recovery metadata accepts only nonnegative integer counters");
   assert.equal(h.stored.listener.text, undefined, "drop non-metadata fields");
   const d = harness(true);
   assert.equal((await d.send(request, fixture)).source, "synthetic-fixture");

@@ -66,6 +66,18 @@ Copy notifications use the native User Notifications framework with alert permis
 
 The installed development preview is 0.0.5. After updating, the signed-in Google Messages tab was reloaded. Readback showed `armed`, 50 initial previews baselined, zero new changes/candidates, native model available, automatic copying enabled, notifications enabled, and setup closed. The temporary test/status tabs were closed; Messages remains in the background. The next naturally arriving OTP is still needed to establish real-message success after this fix. Public signing/distribution remains on hold.
 
+## Preview 0.0.6 listener recovery — October 23
+
+The previous content listener observed DOM mutations, but visibility changes only sent status. It had no scheduled reconciliation or stale-listener indication. A background page that Safari suspends cannot run those callbacks; this fix does not claim to prevent suspension or establish why any individual real message was missed.
+
+The listener now reconciles on visibility, focus, and back/forward-cache restoration and sends a heartbeat every 15 seconds while scheduled. It observes the document root so replacing the page body does not detach observation. After a scan gap of 90 seconds or more, existing previews are rebaselined rather than submitted for extraction; restored cached pages and pause/resume also baseline current previews. This deliberately avoids copying expired or paused-period codes on return. A fresh subsequent eligible change follows the existing Apple FM path. No broader website scope, server, keepalive service, cloud inference, or extraction fallback was added.
+
+Synthetic content-script tests cover initial suppression, ordinary changes, a short-gap wake before a mutation callback, duplicate suppression, a long-gap wake without replay followed by a fresh message, pause/resume with deferred mutations, cached-page restoration, heartbeat reporting, and root observation. The focused Python/browser/native policy checks also passed. These use fictional text and a fake extension transport; no model or clipboard call occurs in these content tests.
+
+Source is ready for a serialized development build/install. Installed-version, real-page recovery, natural-message success and actual sleep/idle behavior are **not yet established** by this checkpoint. The popup distinguishes recent listener activity from a missing check-in; recent metadata alone does not prove delivery or an active phone connection.
+
+Test when you sit down: check preview version and listener timestamp; let Messages sit in the background, then visit it and confirm check-ins resume. After a long suspension, an already visible old preview must not overwrite the clipboard. The next naturally arriving eligible message still needs a private match and `google-messages` receipt. Record counters/result metadata only in [issue #1](https://github.com/StoneHub/android-otp-for-safari/issues/1).
+
 ## Next acceptance: a real message
 
 Owner: Monroe for the next naturally arriving OTP; development follow-up in this repository.
