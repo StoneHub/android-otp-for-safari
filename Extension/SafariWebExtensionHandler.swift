@@ -39,9 +39,7 @@ actor OTPWorker {
         do {
             let code = try await OTPExtractor().extract(from: text)
             guard !code.isEmpty else { return ["ok": true, "state": "no-code", "source": source] }
-            let permitted = code.range(of: "^[A-Za-z0-9]{4,10}$", options: .regularExpression) != nil
-            let hasDigit = code.contains { $0.isNumber }
-            guard permitted, hasDigit, text.range(of: code, options: .literal) != nil else {
+            guard OTPPolicy.permits(code, in: text) else {
                 return ["ok": false, "state": "rejected-unverifiable-code"]
             }
             let state = await ClipboardGate.shared.copy(code, id: id, deadline: deadline)

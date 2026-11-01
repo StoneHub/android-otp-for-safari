@@ -23,8 +23,8 @@ targets:
       path: App/Info.plist
       properties:
         CFBundleDisplayName: Android OTP for Safari
-        CFBundleShortVersionString: "0.0.6"
-        CFBundleVersion: "6"
+        CFBundleShortVersionString: "0.0.7"
+        CFBundleVersion: "7"
         CFBundleIconFile: AppIcon
         NSPrincipalClass: NSApplication
     settings:
@@ -64,8 +64,8 @@ targets:
       path: Extension/Info.plist
       properties:
         CFBundleDisplayName: Android OTP for Safari
-        CFBundleShortVersionString: "0.0.6"
-        CFBundleVersion: "6"
+        CFBundleShortVersionString: "0.0.7"
+        CFBundleVersion: "7"
         NSExtension:
           NSExtensionPointIdentifier: com.apple.Safari.web-extension
           NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SafariWebExtensionHandler

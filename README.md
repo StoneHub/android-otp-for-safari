@@ -12,8 +12,8 @@ An early macOS Safari extension that watches new Google Messages previews, asks 
 
 1. Keep a signed-in Google Messages for Web tab open in Safari.
 2. The content script baselines existing previews and watches for changes.
-3. A possible code passes through Safari native messaging to the bundled Swift extension.
-4. Apple FM performs a literal text transformation using Apple’s supported content-transformation mode. Swift accepts only an exact source substring with 4–10 ASCII letters/digits and at least one digit, then writes it to the clipboard.
+3. Only previews with explicit authentication wording and a possible code pass through Safari native messaging to the bundled Swift extension. Bare numbers, generic “your code” messages, and previews beginning with “You:” are skipped.
+4. Apple FM selects a single clearly identified authentication code using Apple’s supported content-transformation mode. Swift rechecks authentication context and accepts only a complete source token with 4–10 ASCII letters/digits and at least one digit, then writes it to the clipboard.
 5. Paste wherever you need the code.
 
 Enable Copy Notifications in setup to receive a code-free “Code copied to clipboard” alert after a successful write. macOS controls whether banners appear; the popup reports permission and delivery metadata.
@@ -49,6 +49,8 @@ Candidate preview text travels in memory to the bundled native extension and App
 
 Copying replaces the current clipboard. Other apps can read the normal system clipboard, and it may participate in Universal Clipboard or clipboard history. The prototype does not expire or clear copied codes.
 
+Preview 0.0.7 requires explicit authentication wording before extraction. The current prefilter recognizes English authentication phrases; terse or other-language OTP messages can be skipped. ZIPs, phone numbers, order references, pickup codes, coupons, and ambiguous numbers must leave the clipboard alone.
+
 Google Messages DOM changes and Safari suspension can cause missed or mistaken events. Model errors and incorrect classifications remain possible. Read [validation and next steps](docs/validation.md) before relying on it.
 
 Preview 0.0.6 adds scans when the page regains focus/visibility, returns from the back/forward cache, or its scheduled heartbeat runs. It retries listener status every 15 seconds while Safari schedules the page. This does **not** keep a sleeping tab awake. After a gap of 90 seconds or more, current previews are baselined rather than copied because their age is unknown. Pause/resume also baselines current previews. The popup flags missing check-ins so you can visit Messages to resume; real idle/sleep acceptance remains open.
@@ -74,4 +76,4 @@ Run `sh scripts/check.sh` for JavaScript syntax, browser-message trust/pause/sto
 
 Build the Release configuration separately, then run `python3 scripts/check-release.py /path/to/the/resolved-built.app` to verify fixture exclusion in that actual product. Local compilation or development signing is not a notarized public installer. Keep build products out of Git; supply personal signing identities locally.
 
-For the optional live Apple FM regression check, run `sh scripts/check-model.sh` on a supported Mac with the local model ready. It uses fictional code/no-code/anti-scam-warning cases, prints only pass/fail metadata, and never reads messages or writes the clipboard.
+For the optional live Apple FM regression check, run `sh scripts/check-model.sh` on a supported Mac with the local model ready. It uses fictional authentication, confusing-number, ambiguous-code, and prompt-like cases, prints only pass/fail metadata, and never reads messages or writes the clipboard.

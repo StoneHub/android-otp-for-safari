@@ -80,6 +80,22 @@ Real-page recovery, natural-message success and actual sleep/idle behavior are *
 
 Test when you sit down: check preview version and listener timestamp; let Messages sit in the background, then visit it and confirm check-ins resume. After a long suspension, an already visible old preview must not overwrite the clipboard. The next naturally arriving eligible message still needs a private match and `google-messages` receipt. Record counters/result metadata only in [issue #1](https://github.com/StoneHub/android-otp-for-safari/issues/1).
 
+## Preview 0.0.7 conservative OTP detection — November 1
+
+A reported false-copy notification during an ordinary number exchange exposed a permissive prerequisite: any short alphanumeric token plus any digit could reach Apple FM, and exact-substring validation did not establish authentication purpose. No private message, sender, screenshot or clipboard data is retained in this record.
+
+The browser now requires explicit authentication wording and a candidate token containing a digit. The native extractor independently checks authentication context and rejects previews beginning with “You:”. The model instruction requires a single explicitly identified authentication code and rejects ordinary numbers, pickup codes, coupons, and ambiguity. Final validation requires the complete literal source token, preventing partial-token copies. Pause, deadlines, lifecycle rebaselines, website scope and code-free notifications use the existing paths.
+
+This deliberately favors precision: generic “your code” text without authentication context is skipped, and the current English prefilter can miss other languages. It does not establish message direction from Google's DOM when the preview omits its outgoing prefix. It still observes conversation-list previews, not full conversations.
+
+Focused checks passed: browser source/pause/storage/lifecycle tests, ten packaging/install recovery tests, fake-clipboard freshness checks, native authentication/token policy, and all 17 fictional extraction cases against the actual on-device Apple model. Cases cover bare ZIP/phone numbers, billing ZIP verification, order/pickup/coupon numbers, ambiguous and outgoing previews, leading zeros, alphanumeric OTPs, mixed numbers, multiple codes, prompt-like text and anti-scam wording. The model check required access outside the command sandbox to reach Apple's local model service. Synthetic tests do not establish natural-message correctness or idle/sleep delivery.
+
+Signed Debug 0.0.7 (build 7) was installed with the existing development identity. All 21 bundle files matched the resolved current Debug product, strict signature verification passed, executable hashes matched, and the running path was verified inside the installed app. The setup instance launched for proof was closed. The unsigned Release build passed website scope, version and fixture-exclusion checks. Reload Messages to activate the new content script; no real-message or clipboard trial was performed.
+
+Task owner: OTP filtering follow-up. Disposable `.build/otp-filter` output and its exact build-product extension registrations were removed after installation and Release verification. Compact local build/settings/install receipts remain under ignored `evidence/otp-filter-20261101` for development verification; remove when superseded. No task-owned background process remains.
+
+Test when you sit down: reload Messages after updating; ordinary ZIP/phone/order replies should leave the clipboard alone; the next naturally arriving explicitly labeled OTP should copy privately with a `google-messages` receipt. Also retain the background/sleep acceptance in issue #1. No real message should be triggered solely for testing.
+
 ## Next acceptance: a real message
 
 Owner: Monroe for the next naturally arriving OTP; development follow-up in this repository.

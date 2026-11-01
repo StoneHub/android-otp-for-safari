@@ -15,3 +15,5 @@ node tests/background.cjs
 node tests/content.cjs
 xcrun swiftc -parse-as-library Extension/ClipboardGate.swift tests/ClipboardGateChecks.swift -o "$check_root/clipboard-gate-checks"
 "$check_root/clipboard-gate-checks"
+xcrun swiftc -parse-as-library Extension/OTPPolicy.swift tests/OTPPolicyChecks.swift -o "$check_root/otp-policy-checks"
+"$check_root/otp-policy-checks"

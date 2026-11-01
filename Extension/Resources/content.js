@@ -51,8 +51,12 @@
       if (!isFixture && before === undefined && !unread) continue;
       stats.changes++;
       if (document.hidden) stats.backgroundChanges++;
-      // This only avoids invoking the model for text with no possible code; Apple FM selects the code.
-      if (!/(?<![A-Za-z0-9])[A-Za-z0-9]{4,10}(?![A-Za-z0-9])/.test(text) || !/\d/.test(text)) continue;
+      // Keep the authentication cues in sync with OTPPolicy. Apple FM still selects
+      // the code; bare numbers and generic “code” must not trigger extraction.
+      const authentication = /\b(?:otp|2fa|two[ -]factor|one[ -]time(?:[ -](?:password|passcode|code))?|(?:verification|authentication|security|login|log[ -]?in|sign[ -]?in)\s+(?:code|pin|passcode)|(?:code|pin|passcode)\s+(?:for|to)\s+(?:your\s+)?(?:login|log[ -]?in|sign[ -]?in|verify|authenticate))\b/i;
+      const tokens = text.match(/(?<![A-Za-z0-9])[A-Za-z0-9]{4,10}(?![A-Za-z0-9])/g) || [];
+      const loginCode = /\b(?:login|log[ -]?in|sign[ -]?in|authenticate)\b/i.test(text) && /\b(?:code|pin|passcode)\b/i.test(text);
+      if ((!authentication.test(text) && !loginCode) || !tokens.some(token => /[0-9]/.test(token))) continue;
       stats.candidates++;
       browser.runtime.sendMessage({action: "extractAndCopy", text, backgroundTab: document.hidden})
         .then(receipt => { if (isFixture) document.querySelector("#result").textContent = JSON.stringify(receipt, null, 2); })

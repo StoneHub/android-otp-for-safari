@@ -14,6 +14,7 @@
 		6C660DCA25EF04804E4BA94C /* CopyNotifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18E81FE35F7897E6DB86FE17 /* CopyNotifications.swift */; };
 		727E8239E5C8AC9607EDF017 /* SafariOTPExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 311F54692D107FD5414460D1 /* SafariOTPExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		73C69297B758226AF59A5BED /* CopyNotifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18E81FE35F7897E6DB86FE17 /* CopyNotifications.swift */; };
+		766B1A3AFF2672242DADFE00 /* OTPPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 464B4E0B6A81BC44BD72C99E /* OTPPolicy.swift */; };
 		859872EA5192973541F9C337 /* ClipboardGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0BC44CE4BF91D39548D1131 /* ClipboardGate.swift */; };
 		90BADBBBAE418C1787535D93 /* popup.js in Resources */ = {isa = PBXBuildFile; fileRef = 782CE0548A1B696E0967757B /* popup.js */; };
 		9D40FB7B9A9AD8AAFE4305A3 /* background.js in Resources */ = {isa = PBXBuildFile; fileRef = E6AAA83230C1AE779EF92706 /* background.js */; };
@@ -51,6 +52,7 @@
 		18E81FE35F7897E6DB86FE17 /* CopyNotifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CopyNotifications.swift; sourceTree = "<group>"; };
 		23DFDAF7722EAAF4347AAA49 /* content.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = content.js; sourceTree = "<group>"; };
 		311F54692D107FD5414460D1 /* SafariOTPExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SafariOTPExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		464B4E0B6A81BC44BD72C99E /* OTPPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OTPPolicy.swift; sourceTree = "<group>"; };
 		4E7FA6DE2698C1C9A49442A6 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = manifest.json; sourceTree = "<group>"; };
 		68DC1671A445153AD0372FBB /* Android OTP for Safari.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Android OTP for Safari.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		690B4E3463EC25412E344928 /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
@@ -126,6 +128,7 @@
 				DD8594E023EC88CF1B95B9B0 /* Extension.entitlements */,
 				0C014D981740144B52360E8A /* Info.plist */,
 				D7E3E35B8CB8BC4FBDFF47C0 /* OTPExtractor.swift */,
+				464B4E0B6A81BC44BD72C99E /* OTPPolicy.swift */,
 				D7CA16371676791BE9CFBCF5 /* SafariWebExtensionHandler.swift */,
 			);
 			path = Extension;
@@ -279,6 +282,7 @@
 				859872EA5192973541F9C337 /* ClipboardGate.swift in Sources */,
 				73C69297B758226AF59A5BED /* CopyNotifications.swift in Sources */,
 				B65F85767A9A617C777C07E4 /* OTPExtractor.swift in Sources */,
+				766B1A3AFF2672242DADFE00 /* OTPPolicy.swift in Sources */,
 				31322BD837BAD4B14476D22B /* SafariWebExtensionHandler.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
