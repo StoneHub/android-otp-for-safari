@@ -1,4 +1,6 @@
-# Brand prompts and provenance
+# Brand prompts and provenance (historical)
+
+Historical asset provenance for the deprecated Android OTP for Safari prototype.
 
 Initial artwork generated October 17, 2026 with the built-in image generation tool. Icon: text-to-image, opaque background. Promo: reference-image generation using the icon, opaque background. The promo was updated October 18 with the selected working name, Android OTP for Safari, using the same built-in tool. Neither contains real messages or a real application screenshot. Selected outputs are copied into the repository. The icon master is converted into production icon sizes at build time; the promo remains concept artwork.
 

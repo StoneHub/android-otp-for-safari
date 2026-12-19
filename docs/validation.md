@@ -1,4 +1,6 @@
-# Validation and release work
+# Validation record (historical)
+
+> **Deprecated.** This prototype is deprecated in favor of [TailOps](https://github.com/StoneHub/tailops-monitor) and its Android companion work. No further real-message validation, local updates, or public release work is planned. The checkpoints below are preserved as a historical record of previews 0.0.1 through 0.0.7.
 
 ## Established on October 17, 2026
 
@@ -96,26 +98,14 @@ Task owner: OTP filtering follow-up. Disposable `.build/otp-filter` output and i
 
 Test when you sit down: reload Messages after updating; ordinary ZIP/phone/order replies should leave the clipboard alone; the next naturally arriving explicitly labeled OTP should copy privately with a `google-messages` receipt. Also retain the background/sleep acceptance in issue #1. No real message should be triggered solely for testing.
 
-## Next acceptance: a real message
+## Unfinished work at deprecation
 
-Owner: Monroe for the next naturally arriving OTP; development follow-up in this repository.
+Development stopped after preview 0.0.7 when the workflow was superseded by [TailOps](https://github.com/StoneHub/tailops-monitor) and its Android companion work. The following gates were never completed and are no longer planned:
 
-Keep Safari and the signed-in Google Messages conversation list open, another tab in front, and the setup app closed. After the next OTP, paste privately and check the popup. Success requires a `google-messages` receipt, a clipboard match, and background/app-closed metadata. Record only success/failure and metadata, never the real code, message, sender, or account.
+- Live acceptance of a naturally arriving OTP in a background Safari tab, along with repeated/simultaneous messages, slow responses, history insertion, long idle, sleep/wake, and model unavailability.
+- Broader review of native-message trust boundaries, deadline/clipboard races, deduplication collisions, false-copy behavior, and clipboard privacy.
+- Clean-machine install/update checks, final name/art review, Developer ID signing and notarization or Mac App Store submission, and public binary release.
 
-If it fails, inspect listener/model state and whether Messages itself received the preview. Selector compatibility, unread markers, and Safari suspension are separate possibilities.
+## Historical output notes
 
-## Before broader distribution
-
-- Validate real arrival, repeated/simultaneous messages, slow responses, history insertion, long idle, sleep/wake, and model unavailability.
-- Test confusing numbers and prompt-like text. Exact substring validation alone does not establish correct classification.
-- Review native-message trust boundaries, deadline/clipboard races, deduplication collisions, false-copy behavior, and clipboard privacy. Design pause controls and explain automatic clipboard replacement.
-- Confirm website scope, disable/uninstall behavior, supported hardware/OS, and clean-machine install/update.
-- Keep the verified Release fixture exclusion intact when packaging a distributable.
-- Source is now licensed under [MIT](../LICENSE). Confirm the name and review art, license notices, and third-party notices. Publish accurate privacy/support information.
-- Choose distribution, complete signing/notarization or App Store requirements, test the exact distributable, and obtain public-release approval.
-
-## Output ownership
-
-The canonical checkout and draft assets remain for development. The installed prototype remains for Monroe's live-text trial. Local `evidence/` retains original build/runtime receipts. Disposable task build outputs are removed after verification. No task-owned server, daemon, or launch agent remains.
-
-The latest local DMG candidate and checksum receipt in ignored `artifacts/` are retained for Monroe's packaging review. This task owns them; remove superseded candidates after a replacement is verified. Temporary packaging mounts, intermediate builds, and validation copies are cleaned up. They are not a public download.
+Local `evidence/` receipts and disposable build outputs remain excluded from Git. No background server, daemon, or launch agent was ever part of this prototype.

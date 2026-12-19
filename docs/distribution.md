@@ -1,12 +1,14 @@
-# Preparing an installable Android OTP for Safari download
+# Local DMG packaging notes (historical)
 
-## Current state
+> **Deprecated.** This prototype is deprecated in favor of [TailOps](https://github.com/StoneHub/tailops-monitor) and its Android companion work. Public DMG, notarized, and Mac App Store distribution were cancelled. The packaging and local-update scripts remain in the repository for reference only.
+
+## Historical state
 
 The packaging command builds an Apple silicon Release app, checks its website scope and fixture exclusion, and creates a read-only DMG with an Applications shortcut, install notes, and privacy details. It mounts the image without opening Finder, verifies the packaged app against the resolved current build, and ejects the image. A JSON receipt records the SHA-256, source commit, version, and validation state. No command here uploads, notarizes, installs, publishes, or changes browser permissions.
 
-The current candidate is a local packaging review artifact. It is not a public installer, and its receipt explicitly marks notarization, real-OTP acceptance, and distribution readiness false. Never instruct users to bypass Gatekeeper for it.
+Local candidates built by this script were packaging review artifacts only, never public installers, and their receipts marked notarization, real-OTP acceptance, and distribution readiness false. Never instruct users to bypass Gatekeeper for an unsigned candidate.
 
-Current direction, October 18: keep development mode while the publisher account is being resolved. Developer ID signing, notarization uploads, App Store submission, and public distribution remain on hold. The optional signing mode below is prepared tooling for a later explicitly authorized step; an available certificate does not lift this hold.
+Public Developer ID signing, notarization uploads, App Store submission, and public distribution were never carried out and are no longer planned.
 
 ## Local candidate
 
@@ -20,7 +22,7 @@ The command runs the focused checks, resolves the Release product from that invo
 
 ## Publisher signing
 
-Apple documents [Developer ID signing and notarization for Safari web extensions outside the Mac App Store](https://developer.apple.com/documentation/safariservices/distributing-your-safari-web-extension). Mac App Store distribution is another possible route. Source is licensed under [MIT](../LICENSE). The final binary distribution route, publisher identity, and name remain product decisions before release.
+Apple documents [Developer ID signing and notarization for Safari web extensions outside the Mac App Store](https://developer.apple.com/documentation/safariservices/distributing-your-safari-web-extension). Source is licensed under [MIT](../LICENSE). No binary distribution route was finalized before deprecation.
 
 An explicitly selected, valid Developer ID Application certificate and its matching team are required for this optional signing mode:
 
@@ -31,7 +33,7 @@ python3 scripts/package-preview.py --mode developer-id \
 
 This requires a clean working tree and refuses missing identities, Apple Development certificates, or a certificate/team mismatch. It never selects the first certificate or another publisher automatically. Both app and native extension must have the chosen Developer ID team, App Sandbox, hardened runtime, and no debugging entitlement. The resulting image is still a **signed candidate**, not notarized or approved for publication.
 
-The current local Developer ID certificate has a different publisher name from this personal project. It was not used. Obtain or explicitly confirm the intended publisher identity before a signed candidate is built. No certificate was created and no signing/account settings were changed.
+No project-specific Developer ID certificate was configured or used before this prototype was deprecated.
 
 ## Local development updates
 
@@ -45,8 +47,8 @@ The helper resolves that product, refuses a running setup app, a different publi
 
 Preview 0.0.4 migrates the earlier `Safari OTP Prototype.app` installation to `Android OTP for Safari.app` using the same bundle identifiers and signing team. The updater keeps one installed copy and restores the earlier name if replacement fails. If both names already exist, it stops for inspection rather than choosing or deleting a copy.
 
-End users will use the final DMG's drag-to-Applications flow; this script is for local development. Automatic updates are not implemented.
+This script was for local development only. Automatic updates were never implemented, and no end-user DMG will be published.
 
-## Remaining release gates
+## Unmet release gates (cancelled)
 
-Verify a naturally arriving OTP, long-idle/sleep behavior, and installation/update on a clean supported Mac. Complete publisher signing, notarization or App Store submission, and exact-distributable verification. Review privacy/support material, name, and license notices, then obtain public binary-release approval. Signing alone is not notarization; mounting the local candidate is not clean-Mac acceptance.
+Because this prototype was deprecated before public distribution, real-OTP acceptance, long-idle/sleep validation, clean-Mac install checks, publisher signing, notarization, and App Store submission were not completed.

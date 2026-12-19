@@ -1,12 +1,12 @@
 # Android OTP for Safari
 
-Canonical source and dogfood feedback: [StoneHub/android-otp-for-safari](https://github.com/StoneHub/android-otp-for-safari).
+> **Deprecated.** This Safari extension prototype is deprecated and no longer under active development. It has been superseded by [TailOps](https://github.com/StoneHub/tailops-monitor) and its Android companion work. No signed installer, DMG release, or App Store distribution is planned. The MIT-licensed source remains here for reference.
 
-An early macOS Safari extension that watches new Google Messages previews, asks Apple's on-device Foundation Model to extract a verification code, and copies the validated result to your clipboard.
+An archived macOS Safari extension prototype that watches new Google Messages previews, asks Apple's on-device Foundation Model to extract a verification code, and copies the validated result to your clipboard.
 
 <img src="assets/brand/icon-master.png" alt="Draft Android OTP for Safari icon" width="160">
 
-**Early preview.** Synthetic background-tab tests passed while the setup app was closed. A real incoming Google Messages OTP, long-idle behavior, and sleep recovery remain unverified. Local DMG packaging candidates can be built; a signed/notarized public download is still pending.
+**Final prototype status (0.0.7).** Synthetic background-tab tests passed while the setup app was closed. Real incoming Google Messages OTP delivery, long-idle behavior, and sleep recovery were never verified before development stopped. Local DMG packaging scripts were prototyped, but no signed or notarized public download was released.
 
 ## How it works
 
@@ -51,29 +51,30 @@ Copying replaces the current clipboard. Other apps can read the normal system cl
 
 Preview 0.0.7 requires explicit authentication wording before extraction. The current prefilter recognizes English authentication phrases; terse or other-language OTP messages can be skipped. ZIPs, phone numbers, order references, pickup codes, coupons, and ambiguous numbers must leave the clipboard alone.
 
-Google Messages DOM changes and Safari suspension can cause missed or mistaken events. Model errors and incorrect classifications remain possible. Read [validation and next steps](docs/validation.md) before relying on it.
+Google Messages DOM changes and Safari suspension can cause missed or mistaken events. Model errors and incorrect classifications remain possible. See the [historical validation record](docs/validation.md) for what was and was not verified.
 
-Preview 0.0.6 adds scans when the page regains focus/visibility, returns from the back/forward cache, or its scheduled heartbeat runs. It retries listener status every 15 seconds while Safari schedules the page. This does **not** keep a sleeping tab awake. After a gap of 90 seconds or more, current previews are baselined rather than copied because their age is unknown. Pause/resume also baselines current previews. The popup flags missing check-ins so you can visit Messages to resume; real idle/sleep acceptance remains open.
+Preview 0.0.6 added scans when the page regains focus/visibility, returns from the back/forward cache, or its scheduled heartbeat runs. It retries listener status every 15 seconds while Safari schedules the page. This does **not** keep a sleeping tab awake. After a gap of 90 seconds or more, current previews are baselined rather than copied because their age is unknown. Pause/resume also baselines current previews. The popup flags missing check-ins so you can visit Messages to resume; real idle/sleep acceptance was never completed.
 
-Related on-device tools: [Apple FM Swift](https://github.com/StoneHub/apple-fm-swift), [Apple FM Terminal](https://github.com/StoneHub/apple-fm-terminal), and [Safari Agent](https://github.com/StoneHub/safari-agent). OTP stays independently usable and does not require these clients or MCP.
+Related projects: [TailOps](https://github.com/StoneHub/tailops-monitor) (replacement workflow), [Apple FM Swift](https://github.com/StoneHub/apple-fm-swift), [Apple FM Terminal](https://github.com/StoneHub/apple-fm-terminal), and [Safari Agent](https://github.com/StoneHub/safari-agent).
 
-## Project notes
+## Historical project notes
 
 - [Privacy details](PRIVACY.md)
-- [Installation, updates, removal, and troubleshooting](docs/install.md)
-- [Build and inspect a local DMG candidate](docs/distribution.md)
-- [Why I built it and the development journey](docs/story.md)
+- [Validation record](docs/validation.md)
+- [Installation, removal, and troubleshooting](docs/install.md)
+- [Local DMG packaging notes](docs/distribution.md)
+- [Development story draft](docs/story.md)
 - [Draft icon, promo art, and listing copy](docs/marketing.md)
 - [Safari MCP findings](docs/safari-mcp.md)
 
-The product name and art are drafts. This project is not affiliated with Apple or Google. Source is available under the [MIT License](LICENSE). The project's signed/notarized public installer and App Store distribution remain on hold; source licensing does not establish binary readiness or lift the publisher/signing gates.
+The product name and art were drafts. This project is not affiliated with Apple or Google. Source remains available under the [MIT License](LICENSE). No signed/notarized public installer or App Store release is planned.
 
-## Development checks
+## Local checks (reference)
 
-For a quick dogfood cycle: change a fictional fixture or a focused behavior, run `sh scripts/check.sh`, build the affected app/extension, update through the [local development updater](docs/distribution.md#local-development-updates), and reload Messages. Keep status-only feedback in the existing issue, including the version/commit and a short next-use test. See [CONTRIBUTING.md](CONTRIBUTING.md) for the complete loop and safe bug-report fields, and [SECURITY.md](SECURITY.md) for vulnerability reporting. Documentation-only changes do not require an app rebuild.
+This repository is deprecated and no longer accepts contributions or dogfood reports; see [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). The existing local test scripts remain runnable against the archived source:
 
 Run `sh scripts/check.sh` for JavaScript syntax, browser-message trust/pause/storage checks, and native clipboard-policy checks. These tests use fictional data and a fake clipboard writer. They do not establish real-message detection.
 
-Build the Release configuration separately, then run `python3 scripts/check-release.py /path/to/the/resolved-built.app` to verify fixture exclusion in that actual product. Local compilation or development signing is not a notarized public installer. Keep build products out of Git; supply personal signing identities locally.
+To inspect a Release build, build the Release configuration separately and run `python3 scripts/check-release.py /path/to/the/resolved-built.app` to verify fixture exclusion in that product. Keep build products out of Git and supply personal signing identities locally.
 
 For the optional live Apple FM regression check, run `sh scripts/check-model.sh` on a supported Mac with the local model ready. It uses fictional authentication, confusing-number, ambiguous-code, and prompt-like cases, prints only pass/fail metadata, and never reads messages or writes the clipboard.

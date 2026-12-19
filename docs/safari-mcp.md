@@ -1,6 +1,6 @@
-# Safari and Apple FM: existing MCP paths
+# Safari and Apple FM: existing MCP paths (historical note)
 
-Research checkpoint: October 17, 2026.
+Research checkpoint: October 17, 2026. Kept for reference; this repository is deprecated in favor of [TailOps](https://github.com/StoneHub/tailops-monitor) and its Android companion work. For active Safari extension work, see [Safari Agent](https://github.com/StoneHub/safari-agent).
 
 ## Safari as an agent tool
 
