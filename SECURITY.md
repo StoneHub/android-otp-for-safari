@@ -1,9 +1,7 @@
-# Security reporting
+# Security policy (deprecated)
 
-This is an early preview that reads Google Messages previews and can replace the system clipboard. There is no production support commitment or public signed installer yet. See [PRIVACY.md](PRIVACY.md) for data flow and [validation](docs/validation.md) for unverified scenarios.
+**This repository is deprecated and no longer maintained.** Android OTP for Safari was a local prototype that has been superseded by [TailOps](https://github.com/StoneHub/tailops-monitor) and its Android companion work. No security updates or public signed binaries will be published.
 
-For a suspected vulnerability, use GitHub's **Report a vulnerability** option in this repository's Security tab if private reporting is available. If it is unavailable, ask the maintainer for a private reporting channel without posting exploit details or sensitive data publicly. Do not put security-sensitive reports in public issues.
+If you still have a local build installed, disable the extension in Safari Settings → Extensions and move `Android OTP for Safari.app` from `/Applications` to Trash to stop all processing.
 
-Describe the affected version/commit, impact, reproduction with fictional data, and the relevant trust boundary. Never send real messages, verification codes, account details, clipboard contents, credentials, signing identities, or unredacted logs/screenshots. Do not access another person's account or messages to demonstrate a problem.
-
-Until a fix is available, the popup pause switch stops automatic copying; disabling the extension in Safari settings stops extension processing. Remove the containing app to uninstall. Report ordinary reliability problems through the bug template using metadata only.
+See [PRIVACY.md](PRIVACY.md) for the prototype's data flow and [docs/validation.md](docs/validation.md) for its historical validation scope. Never post real messages, verification codes, account details, clipboard contents, credentials, or signing identities in any public report.

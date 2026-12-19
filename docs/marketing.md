@@ -1,6 +1,8 @@
-# Android OTP for Safari — draft promo material
+# Android OTP for Safari — historical draft promo material
 
-Working name, not a cleared release name. These assets are concepts, not shipping UI or App Store screenshots.
+> **Deprecated.** This prototype is deprecated in favor of [TailOps](https://github.com/StoneHub/tailops-monitor) and its Android companion work. No public release, announcement, or App Store listing is planned. These draft concepts are kept for historical reference only.
+
+Working name, not a cleared release name. These assets were concepts, not shipping UI or App Store screenshots.
 
 ## Working name
 
@@ -32,7 +34,7 @@ I'm building Android OTP for Safari because I use an Android phone with a Mac an
 
 The first synthetic background-tab test worked with the setup app closed. Real-message reliability is the next test. This is an experiment in progress, not a public release.
 
-## Future listing draft — validate before use
+## Historical listing draft (unused)
 
 Keep Google Messages for Web open in Safari. Android OTP for Safari looks for verification codes in new previews and uses Apple's on-device Foundation Model to select the code. Its bundled native extension copies validated results to the clipboard while the setup app can remain closed.
 

@@ -1,6 +1,6 @@
-# Android OTP for Safari preview privacy
+# Android OTP for Safari prototype privacy (historical)
 
-This describes the current prototype, not a published privacy policy for a released product.
+**Deprecated.** This repository is deprecated in favor of [TailOps](https://github.com/StoneHub/tailops-monitor) and its Android companion work. This document is kept for reference and describes the archived prototype, not a released product.
 
 ## Data flow
 
@@ -26,4 +26,4 @@ The popup switch pauses copying and persists that preference. Pausing also inval
 
 Only Debug builds include the fictional test page. It replaces the clipboard when run and labels its receipt as a development test. Release builds exclude that page and its script and reject the synthetic native source. Never submit real messages or codes in issue reports; use only status metadata and fictional examples.
 
-Real-message accuracy, long-idle delivery, sleep/wake behavior, and distribution on a clean Mac remain under validation.
+Real-message accuracy, long-idle delivery, sleep/wake behavior, and clean-Mac distribution were not validated before development stopped.

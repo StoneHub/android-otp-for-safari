@@ -1,6 +1,6 @@
-# Why I built Android OTP for Safari
+# Why I built Android OTP for Safari (historical draft)
 
-*Draft developer story based on Monroe's original brief. Review the voice before publishing.*
+*Historical draft from October 2026. This prototype has since been deprecated in favor of [TailOps](https://github.com/StoneHub/tailops-monitor) and its Android companion work.*
 
 I use an Android phone with a Mac. I can already read my texts in Google Messages for Web, but I miss the convenience of a verification code showing up where I need it. Opening a message, finding the code, copying it, and switching back interrupts whatever I was doing.
 

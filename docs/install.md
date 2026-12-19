@@ -1,14 +1,14 @@
-# Install Android OTP for Safari Preview
+# Install and remove Android OTP for Safari (historical)
 
-These are draft instructions for the eventual verified download. Current local DMG candidates are unsigned or unnotarized and are not for distribution. Keep macOS security protections enabled. The public download link is pending.
+> **Deprecated.** This prototype is deprecated in favor of [TailOps](https://github.com/StoneHub/tailops-monitor) and its Android companion work. No signed or notarized public download will be published. These notes remain for reference if you build from source or remove a local prototype copy.
 
 ## Requirements
 
 An Apple silicon Mac with macOS 26 or later, Apple Intelligence enabled with its on-device model ready, and an Android phone paired with Google Messages for Web. The current test Mac runs macOS 27.2; macOS 26 has not been device-tested. Safari and the Messages conversation-list tab must remain open.
 
-## First installation
+## First installation (source or local DMG)
 
-1. Open the final signed/notarized download and drag Android OTP for Safari to Applications. Eject the disk image. Keep one installed copy of the app.
+1. Build `Android OTP for Safari.app` from source (see [README.md](../README.md)) and copy it to Applications. Keep one installed copy of the app.
 2. Open the app from Applications. Check Setup reports Apple Intelligence readiness and whether Safari's extension is enabled. These checks do not read your messages or run model inference.
 3. Choose Open Safari Extension Settings, enable Android OTP for Safari, and allow website access to messages.google.com only. Setup can check whether the extension is enabled; website access is managed separately in Safari.
 4. Choose Open Google Messages and sign in/pair your phone yourself. Leave the conversation list open. Reload it after granting access.
@@ -22,7 +22,7 @@ Quit the setup app before replacing it in Applications with the new, identically
 
 The local development updater migrates the earlier Safari OTP Prototype name to Android OTP for Safari in preview 0.0.4. Safari's extension identity remains the same; check its enabled state and Google Messages permission after updating.
 
-Automatic updates are not implemented. A release must publish a trusted download and accurate version/checksum information before this becomes an end-user workflow.
+Automatic updates were never implemented, and no public release or hosted download is planned.
 
 ## Pause, disable, or remove
 
@@ -32,4 +32,4 @@ The popup switch pauses copying, including an in-flight model result. To stop th
 
 If no banner appears, check Android OTP for Safari in System Settings → Notifications and inspect the popup’s Copy notifications state; Focus can also affect presentation. A model error means nothing was copied. If setup reports the model unavailable, follow its Apple Intelligence status and check again after enabling the feature or finishing the model download. If Safari's extension state cannot be checked, open Safari Settings → Extensions manually. If the listener is missing or old, confirm Google Messages access and reload the signed-in conversation list. A fresh listener baselines existing previews; it does not copy old messages.
 
-Real-message accuracy and idle/sleep behavior remain under validation. Report status metadata and fictional examples only; never post real codes, message text, phone numbers, or account details.
+Real-message accuracy and idle/sleep behavior were not validated before this prototype was deprecated.
